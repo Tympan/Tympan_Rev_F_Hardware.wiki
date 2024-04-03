@@ -24,13 +24,14 @@ The following functions are required for the nRF52840 to manage and use its conn
 
 * **Receive in from BLE**: The nRF52840 must be able to receive bytes via BLE in from the remote device
 
-* **Turn Off BLE**: The nRF52840 must be able to power off or silence its BLE emissions.
-
 The following functions are desired (but not required) for BLE for the Tympan:
+
+* **Over-the-Air Firmware Updating**: To enable the nRF firmware to be updated without the physical programming nest, it is desired that the nRF58240 continue to offer the service that allows firmware to be updated over-the-air (OTA).
+
+* **Turn Off BLE**: It is desirable to be able to power off or silence the radio emissions from the nRF52840.
 
 * **Advertising with nRF UART Service**: To enable the Tympan to also be usable from the Adafruit Bluefruit Connect app as well as the Nordic nRF Connect app, it is desired to have the nRF52840 also advertise that it offers the nRF UART service.  It is not known whether it is technically feasible to advertise simultaneously that it offers both the Tympan-specific service as well as the nRF UART service.
 
-* **Over-the-Air Firmware Updating**: To enable the nRF firmware to be updated without the physical programming nest, it is desired that the nRF58240 continue to offer the service that allows firmware to be updated over-the-air (OTA).
 
 ## UART Functions
 
