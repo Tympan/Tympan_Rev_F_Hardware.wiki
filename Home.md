@@ -64,9 +64,9 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 Valid parameters to use with GET and SET include:
 
-* **BAUDRATE*: The user can set any baud rate, though the UART link fails to work consistently at rates faster than 57600 bps.  Example: "SET BAUDRATE=9600"
+* **BAUDRATE**: The user can set any baud rate, though the UART link fails to work consistently at rates faster than 57600 bps.  Example: "SET BAUDRATE=9600"
 
-* **NAME*: The user can set or get the BLE name via this parameter value via printable characters up to 11 characters.  Example: "SET NAME=TYMPAN-1234"
+* **NAME**: The user can set or get the BLE name via this parameter value via printable characters up to 11 characters.  Example: "SET NAME=TYMPAN-1234"
 
 * **RFSTATE**: The user can set or get the state of radio operation.  Valid states are "ON" or "OFF".  Example: "SET RFSTATE=OFF".
 
