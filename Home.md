@@ -75,6 +75,8 @@ Valid parameters to use with GET and SET include:
 
 * **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
 
+* **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
+
 Future parameters to use with GET and SET will include:
 
 * **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
