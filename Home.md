@@ -73,6 +73,8 @@ Valid parameters to use with GET and SET include:
 
 * **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
 
+* **LEDMODE**: Set or the LED behavior mode.  Set value to 0 for no LEDs, set to 1 for auto mode where blue is unconnected and green is connected.
+
 * **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
 * **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
