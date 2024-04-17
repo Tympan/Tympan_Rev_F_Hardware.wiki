@@ -39,7 +39,7 @@ The following functions are required for the nRF52840 to manage and use its UART
 
 * **Serial Format**: All communication over the UART link will be in 8-bits, no parity bit, and 1 stop bit ("8-N-1").
 
-* **Baud Rate**: Communication over the UART link shall start at a documented baud rate.  The baseline value is 57600bps unless documented elsewhere.
+* **Baud Rate**: Communication over the UART link shall start at a documented baud rate.  The baseline value is 115200bps unless documented elsewhere.
 
 * **Consistent Starting State**: All configurable parameters of the nRF UART link (such as the baud rate) shall always start at the same values, regardless of any changes to the baud rate that might have been commanded in a previous session.  As a result, no "factory reset" function should be necessary as the nRF unit should always start at its "factory" (ie, Tympan/Creare) pre-defined configuration.
 
