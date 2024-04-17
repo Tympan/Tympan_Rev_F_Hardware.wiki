@@ -45,7 +45,7 @@ The following functions are required for the nRF52840 to manage and use its UART
 
 * **Messages vs Data Payload**: There are two types of communication that might occur over the UART link.  The first type of communication are "messages" that are intended to be between the Tympan and the nRF unit itself.  The second type of communication are "Data Payload" that is intended to be conveyed between the Tympan and the remote device _through_ the nRF unit.
 
-* **A Message**: A message to or from the nRF52840 via the is defined as a string of bytes (up to 255 bytes) preceded by a preamble string (ex: "OK" or "FAIL") optionally followed by additional message bytes, and finally terminated by a carriage return ('\r').  Most bytes are expected to be characters that are human-readable in a serial monitor (assumed ASCII).
+* **A Message**: A message to or from the nRF52840 is defined as a string of bytes (up to 255 bytes) preceded by a preamble string (ex: "OK" or "FAIL") optionally followed by additional message bytes, and finally terminated by a carriage return ('\r').  Most bytes are expected to be characters that are human-readable in a serial monitor (assumed ASCII).
 
 * **Message Acknowledgement**: Every message from the Tympan to the nRF shall be acknowledged with a responding message from the nRF.  At minimum, the acknowledgement will consist of a preamble word ("OK" or "FAIL") and be terminated by a carriage return.  In contrast, the nRF unit expects no acknowledgement from the Tympan.
 
