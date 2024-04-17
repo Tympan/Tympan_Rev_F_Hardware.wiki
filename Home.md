@@ -71,9 +71,9 @@ Valid parameters to use with GET and SET include:
 
 * **RFSTATE**: The user can set or get the state of radio operation.  Valid states are "ON" or "OFF".  Example: "SET RFSTATE=OFF".
 
-* **CONNECTED**: Only valid for GET commands.  Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
-
 * **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
+
+* **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
 * **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
