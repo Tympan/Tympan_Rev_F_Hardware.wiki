@@ -96,22 +96,22 @@ Future parameters to use with GET and SET will include:
 
 The nRF unit is connected to the Tympan processor through a number of GPIO pins.  The table below describes the functionality of the pins.
 
-| Net Name | Teensy Pin | nRF Pin | Function |
-| --- | --- | --- | --- |
-| BT_nRESET | 9 | P0.18 | Pull LOW to reset nRF unit|
-| BT_RX | 28 | D1 | UART Serial Data |
-| BT_TX | 29 | D0 | UART Serial Data |
-| BT_RTS| 0  | D9 | UART Flow Control (or GPIO) |
-| BT_CTS| 1  | D10 | UART Flow Control (or GPIO) |
-| LRCLK2| 3  | D18 | I2S Interface (or GPIO) |
-| BCLK2 | 4  | D17 | I2S Interface (or GPIO) |
-| MISO1 | 12 | D25 | SPI Interface (or GPIO) |
-| MOSI1 | 13 | D26 | SPI Interface (or GPIO) |
-| SCK1  | 19 | D24 | SPI Interface (or GPIO) |
-| BT_CS | 38 | D8  | SPI Interface (or GPIO)
-| LED_0 | N/A| D14 | nRF-Controlled LED (Red) |
-| LED_1 | N/A| D12 | nRF-Controlled LED (Blue) | 
-| LED_2 | N/A| D15 | nRF-Controlled LED (Green) |
+| Net Name | Teensy Pin | nRF Pin | Function(s) | Implemented? |
+| --- | --- | --- | --- | --- |
+| BT_nRESET | 9 | P0.18 | Pull LOW to reset nRF unit| Yes |
+| BT_RX | 28 | D1 | UART Serial Data | Yes |
+| BT_TX | 29 | D0 | UART Serial Data | Yes |
+| BT_RTS| 0  | D9 | UART Flow Control (or GPIO) | No |
+| BT_CTS| 1  | D10 | UART Flow Control (or GPIO) | No |
+| LRCLK2| 3  | D18 | I2S Interface (or GPIO) | No |
+| BCLK2 | 4  | D17 | I2S Interface (or GPIO) | No |
+| MISO1 | 12 | D25 | SPI Interface (or GPIO) | nRF Out: HIGH = Connected |
+| MOSI1 | 13 | D26 | SPI Interface (or GPIO) | No |
+| SCK1  | 19 | D24 | SPI Interface (or GPIO) | No |
+| BT_CS | 38 | D8  | SPI Interface (or GPIO) | No |
+| LED_0 | N/A| D14 | nRF-Controlled LED (Red) | Yes |
+| LED_1 | N/A| D12 | nRF-Controlled LED (Blue) | Yes | 
+| LED_2 | N/A| D15 | nRF-Controlled LED (Green) | Yes |
 
 
 
