@@ -65,27 +65,27 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 Valid parameters to use with GET and SET include:
 
-* **BAUDRATE**: The user can set any baud rate.  Example: "SET BAUDRATE=9600"
+- [ ] **BAUDRATE**: The user can set any baud rate.  Example: "SET BAUDRATE=9600"
 
-* **NAME**: The user can set or get the BLE name via this parameter value via printable characters up to 11 characters.  Example: "SET NAME=TYMPAN-1234"
+- [x] **NAME**: The user can set or get the BLE name via this parameter value via printable characters up to 11 characters.  Example: "SET NAME=TYMPAN-1234"
 
-* **RFSTATE**: The user can set or get the state of radio operation.  Valid states are "ON" or "OFF".  Example: "SET RFSTATE=OFF".
+- [ ] **RFSTATE**: The user can set or get the state of radio operation.  Valid states are "ON" or "OFF".  Example: "SET RFSTATE=OFF".
 
-* **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
+- [x] **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
 
-* **LEDMODE**: Set or the LED behavior mode.  Set value to 0 for no LEDs, set to 1 for auto mode where blue is unconnected and green is connected.
+- [x] **LEDMODE**: Set or the LED behavior mode.  Set value to 0 for no LEDs, set to 1 for auto mode where blue is unconnected and green is connected.
 
-* **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
+- [x] **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
-* **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
+- [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
 Future parameters to use with GET and SET will include:
 
-* **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
+- [ ] **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
 
-* **SERVICE_ID2**: The user can get or set the service UUID for the second advertising slot.  Example: "SET SERVICE_ID2=BC2F4CC6AAEF43519034D66268E328F0"
+- [ ] **SERVICE_ID2**: The user can get or set the service UUID for the second advertising slot.  Example: "SET SERVICE_ID2=BC2F4CC6AAEF43519034D66268E328F0"
 
-* **CHARACTERISTIC_ID1**: The user can get or set the characteristic UUID for the first service.  Example: "SET CHARACTERISTIC_ID1=06D1E5E779AD4A718FAA373789F7D93C"
+- [ ] **CHARACTERISTIC_ID1**: The user can get or set the characteristic UUID for the first service.  Example: "SET CHARACTERISTIC_ID1=06D1E5E779AD4A718FAA373789F7D93C"
 
 * **CHARACTERISTIC_ID2**: The user can get or set the UUID for the second service.  Example: "SET ADVERTISING_SERVICE_ID1=06D1E5E779AD4A718FAA373789F7D93C"  
 
