@@ -1,14 +1,16 @@
-Welcome to the Tympan_Rev_F_Hardware wiki!
-
 # Requirements for BLE Firmware (for nRF52840)
 
 ## Overview
 
-The nRF52840 must act as a data bridge between an external device (like a smartphone) and the main processor at the heart of the Tympan Rev F.  The nRF52840, therefore, must have firmware that addresses these two primary interfaces:
+The nRF52840 must act as a data bridge between an external device (like a smartphone) and the main processor at the heart of the Tympan Rev F.  The nRF52840, therefore, must have firmware that addresses these interfaces:
 
 * **BLE Link to External Device:**  Obviously, the link between the nRF52840 and the external device is via BLE.  Therefore, the nRF52840 needs firmware to execute all of the relevant BLE functions.
 
 * **UART Link to Tympan Processor:** The link between he nRF52840 and the Tympan processor is via serial UART.  Therefore, the nRF52840 needs firmware to send and receive messages via the UART link and to have those messages interact with the BLE setup or BLE communication functions.
+
+* **GPIO Pins:**  In addition to these primary interfaces, the nRF unit is connected to the Tympan process through a number of GPIO pins.  The nRF hardware and our nRF firmware can interact with these GPIO pins to achieve a wide variety of functions including: setting up a secondary serial communication interface, reading nRF state, commanding nRF state.
+
+The sections below describe the implementation of these three interfaces.
 
 ## BLE Functions
 
@@ -88,6 +90,30 @@ Future parameters to use with GET and SET will include:
 - [ ] **CHARACTERISTIC_ID1**: The user can get or set the characteristic UUID for the first service.  Example: "SET CHARACTERISTIC_ID1=06D1E5E779AD4A718FAA373789F7D93C"
 
 - [ ] **CHARACTERISTIC_ID2**: The user can get or set the UUID for the second service.  Example: "SET ADVERTISING_SERVICE_ID1=06D1E5E779AD4A718FAA373789F7D93C"  
+
+
+## GPIO Functions
+
+The nRF unit is connected to the Tympan processor through a number of GPIO pins.  The table below describes the functionality of the pins.
+
+| Net Name | Teensy Pin | nRF Pin | Function |
+| --- | --- | --- | --- |
+| BT_nRESET | 9 | P0.18 | Pull LOW to reset nRF unit|
+| BT_RX | 28 | D1 | UART Serial Data |
+| BT_TX | 29 | D0 | UART Serial Data |
+| BT_RTS| 0  | D9 | UART Flow Control (or GPIO) |
+| BT_CTS| 1  | D10 | UART Flow Control (or GPIO) |
+| LRCLK2| 3  | D18 | I2S Interface (or GPIO) |
+| BCLK2 | 4  | D17 | I2S Interface (or GPIO) |
+| MISO1 | 12 | D25 | SPI Interface (or GPIO) |
+| MOSI1 | 13 | D26 | SPI Interface (or GPIO) |
+| SCK1  | 19 | D24 | SPI Interface (or GPIO) |
+| BT_CS | 38 | D8  | SPI Interface (or GPIO)
+| LED_0 | N/A| D14 | nRF-Controlled LED (Red) |
+| LED_1 | N/A| D12 | nRF-Controlled LED (Blue) | 
+| LED_2 | N/A| D15 | nRF-Controlled LED (Green) |
+
+
 
 
 
