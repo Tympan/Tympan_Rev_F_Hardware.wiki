@@ -1,4 +1,4 @@
-The Tympan is an open source device for audio processing.  The Tympan itself is comprised of smaller components, each of which contributes useful functions.  For example, the heart of the Tympan is a Teensy 4.1, which the user can program with their own audio processing algorithms by building upon the [Tympan_Library](https://github.com/Tympan/Tympan_Library).  In addition, the Tympan also includes a Bluetooth module so that the user can control their Tympan using their phone or tablet.
+The Tympan is an open source device for audio processing.  At the heart of the Tympan is a Teensy 4.1, which the user can program with their own audio processing algorithms by building upon the [Tympan_Library](https://github.com/Tympan/Tympan_Library).  In addition to the Teensy 4.1, the Tympan also includes a Bluetooth module so that the user can control their Tympan using their phone or tablet.
 
 ![Tympan_nRF52840](https://github.com/user-attachments/assets/caca256c-e8dc-4fe5-a2ff-33ceac073cb7)
 
