@@ -1,8 +1,18 @@
+# Bluetooth and Tympan
+
+The Tympan is an open source device for audio processing.  The Tympan itself is comprised of smaller components, each of which contributes useful functions.  For example, the heart of the Tympan is a Teensy 4.1, which the user can program with their own audio processing algorithms by building upon the [Tympan_Library](https://github.com/Tympan/Tympan_Library).  In addition, the Tympan also includes a Bluetooth module so that the user can control their Tympan using their phone or tablet.
+
+![Tympan_nRF52840](https://github.com/user-attachments/assets/caca256c-e8dc-4fe5-a2ff-33ceac073cb7)
+
+In the Tympan Rev F, the Bluetooth module is an nRF52840 device.  This device communicates with the Teensy 4.1 over a hardware serial connection to one of the Teensy 4.1's UART interfaces.  The nRF52840 has its own firmware, which can be changed in order to allow for new or improved capabilities.  The Tympan nRF52840 firmware was written by the Tympan team by building upon the [nRF52 framework from Adafruit](https://github.com/adafruit/Adafruit_nRF52_Arduino).
+
+This document was written by the Tympan team to capture the requirements that it set for the nRF52840 firmware in the Tympan Rev F.
+
 # Requirements for BLE Firmware (for nRF52840)
 
 ## Overview
 
-The nRF52840 must act as a data bridge between an external device (like a smartphone) and the main processor at the heart of the Tympan Rev F.  The nRF52840, therefore, must have firmware that addresses these interfaces:
+The nRF52840 must act as a data bridge between an external device (like a smartphone) and the main processor in the Teensy 4.1 that is at the heart of the Tympan Rev F.  The nRF52840, therefore, must have firmware that addresses these interfaces:
 
 * **BLE Link to External Device:**  Obviously, the link between the nRF52840 and the external device is via BLE.  Therefore, the nRF52840 needs firmware to execute all of the relevant BLE functions.
 
