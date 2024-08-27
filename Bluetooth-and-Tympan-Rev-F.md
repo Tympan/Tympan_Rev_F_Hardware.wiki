@@ -1,6 +1,6 @@
 The Tympan is an open source device for audio processing.  At the heart of the Tympan is a Teensy 4.1, which the user can program with their own audio processing algorithms by building upon the [Tympan_Library](https://github.com/Tympan/Tympan_Library).  In addition to the Teensy 4.1, the Tympan also includes a Bluetooth module so that the user can control their Tympan using their phone or tablet.
 
-![Tympan_nRF52840](https://github.com/user-attachments/assets/1e99e38b-4364-4331-9698-e9f7a6ed7548)
+![Tympan_nRF52840](https://github.com/user-attachments/assets/54c7d915-e041-4175-bbb1-a1b1fcf30132)
 
 In the Tympan Rev F, the Bluetooth module is an nRF52840.  The nRF52840 communicates over hardware serial (UART) with the Teensy 4.1.  The nRF52840 has its own firmware, which can be changed in order to allow for new or improved capabilities.  The Tympan nRF52840 firmware was written by the Tympan team by building upon the [nRF52 library from Adafruit](https://github.com/adafruit/Adafruit_nRF52_Arduino).
 
