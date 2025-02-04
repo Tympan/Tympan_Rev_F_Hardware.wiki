@@ -75,6 +75,8 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 Valid parameters to use with GET and SET include:
 
+- [ ] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=TRUE"
+
 - [ ] **BAUDRATE**: The user can set any baud rate.  Example: "SET BAUDRATE=9600"
 
 - [x] **NAME**: The user can set or get the BLE name via this parameter value via printable characters up to 11 characters.  Example: "SET NAME=TYMPAN-1234"
