@@ -91,6 +91,8 @@ Valid parameters to use with GET and SET include:
 
 Future parameters to use with GET and SET will include:
 
+- [ ] **MAC**: The user can get or set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
+
 - [ ] **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
 
 - [ ] **SERVICE_ID2**: The user can get or set the service UUID for the second advertising slot.  Example: "SET SERVICE_ID2=BC2F4CC6AAEF43519034D66268E328F0"
