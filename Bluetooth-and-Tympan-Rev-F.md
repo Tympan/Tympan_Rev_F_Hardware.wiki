@@ -75,7 +75,9 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 Valid parameters to use with GET and SET include:
 
-- [ ] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=TRUE"
+- [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=TRUE"
+
+- [x] **MAC**: The user can get or set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
 
 - [ ] **BAUDRATE**: The user can set any baud rate.  Example: "SET BAUDRATE=9600"
 
@@ -92,8 +94,6 @@ Valid parameters to use with GET and SET include:
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
 Future parameters to use with GET and SET will include:
-
-- [ ] **MAC**: The user can get or set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
 
 - [ ] **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
 
