@@ -71,13 +71,15 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SET [parameter]=[value]**: This command sets the specified configuration parameter to the value provided
 
-- [x] **SEND [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
+- [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
-- [ ] **SENDRAW [data bytes]**: This command tells the nRF52840 to send the specified data payload.  The payload first specifies the number of bytes to be transmitted raw (sent as characters of a decimal number) followed by a space (which is excluded from the count), followed by your bytes (any bytes, including '\r') and ending with a carriage return (which is excluded from the count).  An example would be "SENDRAW 4 xxxx", where xxxx could be the bytes from a 32-bit integer.
+- [ ] **WRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are all decimal numbers transmitted as characters.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
+
+- [ ] **NOTIFY [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "notify" command to the specified BLE service and characteristic ID.  The format is the same as the WRITE command above. An example would be "NOTIFY 0 0 1 x", which specifies that we're sending to the 0th service and the 0th characteristic, that we're sending 1 byte, and which is followed by the 1 byte.  Don't forget that the whole message must include a trailing carriage return.
 
 Valid parameters to use with GET and SET include:
 
-- [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=TRUE"
+- [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=1"
 
 - [x] **MAC**: The user can get or set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
 
