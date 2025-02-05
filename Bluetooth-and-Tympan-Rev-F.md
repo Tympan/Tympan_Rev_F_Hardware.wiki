@@ -71,7 +71,7 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SET [parameter]=[value]**: This command sets the specified configuration parameter to the value provided
 
-- [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
+- [x] **SEND [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
 - [ ] **SENDRAW [data bytes]**: This command tells the nRF52840 to send the specified data payload.  The payload first specifies the number of bytes to be transmitted raw (sent as characters of a decimal number) followed by a space (which is excluded from the count), followed by your bytes (any bytes, including '\r') and ending with a carriage return (which is excluded from the count).  An example would be "SENDRAW 4 xxxx", where xxxx could be the bytes from a 32-bit integer.
 
