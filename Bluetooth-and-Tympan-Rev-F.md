@@ -96,7 +96,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **ADVERT_SERVICE_ID**: The user can get or set the service preset that is included in the advertising status.  Example: "SET ADV_SERVICE_ID=2".
 
-- [ ] **ENABLE_SERVICE_IDx** [Set Only]: The user can enable or disable a specific service preset using its ID.  Example "SET ENABLE_SERVICE_ID3=TRUE"
+- [x] **ENABLE_SERVICE_IDx** [Set Only]: The user can enable or disable a specific service preset using its ID.  Example "SET ENABLE_SERVICE_ID3=TRUE"
 
 - [x] **LEDMODE**: Set or the LED behavior mode.  Set value to 0 for no LEDs, set to 1 for auto mode where blue is unconnected and green is connected.
 
