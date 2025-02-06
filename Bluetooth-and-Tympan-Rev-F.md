@@ -84,7 +84,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=1"
 
-- [x] **MAC**: The user can get or set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
+- [x] **MAC** [Set Only]: The user can set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
 
 - [ ] **BAUDRATE**: The user can set any baud rate.  Example: "SET BAUDRATE=9600"
 
