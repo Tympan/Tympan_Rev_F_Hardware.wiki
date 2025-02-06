@@ -94,7 +94,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **ADVERTISING**: The user can get or set the advertising state.  Valid states are "ON" or "OFF".  Example: "SET ADVERTISING=TRUE".
 
-- [ ] **ADVERT_SERVICE_ID** [Set Only]: The user can set the service preset that is included in the advertising status.  Example: "SET ADV_SERVICE_ID=2".
+- [x] **ADVERT_SERVICE_ID**: The user can get or set the service preset that is included in the advertising status.  Example: "SET ADV_SERVICE_ID=2".
 
 - [ ] **ENABLE_SERVICE_IDx** [Set Only]: The user can enable or disable a specific service preset using its ID.  Example "SET ENABLE_SERVICE_ID3=TRUE"
 
