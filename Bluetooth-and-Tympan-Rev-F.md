@@ -42,6 +42,9 @@ The following functions are desired (but not required) for BLE for the Tympan:
 
 - [x] **Support the nRF UART Service**: To enable the Tympan to also be usable from the Adafruit Bluefruit Connect app as well as the Nordic nRF Connect app, it is desired to have the nRF52840 also offers the nRF UART service.  Ideally, it would also advertise this service, but it is not known whether it is technically feasible to simultaneously advertise both the Tympan-specific service as well as the nRF UART service. (Note, as of April 2024, the system supports the nRF UART service but is not able to include it in the BLE advertising.  Because we do support the service (we just don't advertise it), The Adafruit App still easily connects to our device.)
 
+- [ ] **Support Other Select BLE Services as Presets**: Perhaps a Tympan user would like employ other BLE services besides UART, the BLE support for Tympan should allow access to selected BLE services as presets that can be invoked.  
+
+- [ ] **Support Custom BLE Services, Definable From Tympan**: Perhaps a Tympan user would like employ other BLE services besides the presets described above, the BLE support for Tympan should allow the Tympan user to define their own BLE services and BLE characteristics.  (As of Feb 2025, this goal is desirable, but it is an advanced capability that is NOT being actively developed.)
 
 ## UART Functions
 
