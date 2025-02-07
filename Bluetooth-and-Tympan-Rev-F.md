@@ -70,6 +70,8 @@ The following functions are required for the nRF52840 to manage and use its UART
 
 Valid commands from the Tympan to the nRF52840 via the UART link are:
 
+- [x] **BEGIN [value]**: This command starts all of the BLE services enabled by default and/or by the user.  Any change to the MAC address or BLE services must occur prior to sending this command.  One may provide an optional value, which is currently ignored, but might be used in he future.
+
 - [x] **GET [parameter]**: This command gets the value associated with the specified configuration parameter
 
 - [x] **SET [parameter]=[value]**: This command sets the specified configuration parameter to the value provided
@@ -82,7 +84,7 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 Valid parameters to use with GET and SET include:
 
-- [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=1"
+- [x] **BEGIN** [Set Only]: Commands the BLE module to begin operation.  Any change to the MAC address or BLE services must occur prior to sending this command.  Example "SET BEGIN=1".  Currently, this does the same action as the verb form of the same command: "BEGIN 1"
 
 - [x] **MAC** [Set Only]: The user can set the MAC address used for the BLE advertising.  Example: "SET MAC=DD6060BAE52B"
 
