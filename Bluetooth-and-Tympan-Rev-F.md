@@ -145,9 +145,9 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 | ID | Name | Description |
 | --- | --- | --- |
 | 0 | DFU | Service for over-the-air update of the BLE firmware.  Active by default. |
-| 1 | DIS | Service for describing the BLE device, such as showing the firmware revision and manufacturer. |
-| 2 | UART Tympan | UART-like service for interacting with the TympanRemote mobile app. |
-| 3 | UART Adafruit | UART-like service using the proprietary Adafruit nRF proprietary standard. |
+| 1 | DIS | Service for describing the BLE device, such as showing the firmware revision and manufacturer. Active by default. |
+| 2 | UART Tympan | UART-like service for interacting with the TympanRemote mobile app. Active by default. Advertised by default. |
+| 3 | UART Adafruit | UART-like service using the proprietary Adafruit nRF proprietary standard. Active by default. |
 | 4 |  Battery | Standard BLE Battery status service.  Use it to send your battery charge status (ex: 75%). |
 | 5 | LED Button | nRF proprietary standard for communicating with an LED button.  Characteristic 0 is for sending out one byte (yes, no) indicating that a button has been pressed.  Characteristic 1 is for receiving one byte indicating LED color(?).  Try using the "nRF Blinky" app from the app store. |
 | 6 | LED Button 4-Byte | An extenstion of the LED button service.  Uses the same service UUID and characteristic UUIDs.  But, both characteristics are for sending out data and both characteristics are for 4-bytes, not 1 byte |
