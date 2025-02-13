@@ -150,7 +150,7 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 | 3 | UART Adafruit | UART-like service using the proprietary Adafruit nRF proprietary standard. Active by default. |
 | 4 |  Battery | Standard BLE Battery status service.  Use it to send your battery charge status (ex: 75%). |
 | 5 | LED Button | nRF proprietary standard for communicating with an LED button.  Characteristic 0 is for sending out one byte (yes, no) indicating that a button has been pressed.  Characteristic 1 is for receiving one byte indicating LED color(?).  Try using the "nRF Blinky" app from the app store. |
-| 6 | LED Button 4-Byte | An extenstion of the LED button service.  Uses the same service UUID and characteristic UUIDs.  But, both characteristics are for sending out data and both characteristics are for 4-bytes, not 1 byte |
+| 6 | LED Button 4-Byte | An extension of the LED button service.  Uses the same service UUID and characteristic UUIDs as LED Button.  But, in this extended version, both BLE characteristics are for sending out data.  Also, both characteristics are for 4 bytes, not 1 byte |
 
 
 
