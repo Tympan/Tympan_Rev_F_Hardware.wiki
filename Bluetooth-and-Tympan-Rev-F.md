@@ -142,15 +142,15 @@ The nRF unit is connected to the Tympan processor through a number of GPIO pins.
 
 The services below have been pre-defined by us within the nRF52840 firmware.  They can be invoked as "presets" using its given ID number.  Each "preset" defines the BLE service and its associated characteristics (including whether the characteristic is read/write/notify and how many bytes of data).
 
-| ID | Name | Description |
-| --- | --- | --- |
-| 0 | DFU | Service for over-the-air update of the BLE firmware.  Active by default. |
-| 1 | DIS | Service for describing the BLE device, such as showing the firmware revision and manufacturer. Active by default. |
-| 2 | UART Tympan | UART-like service for interacting with the TympanRemote mobile app. Active by default. Advertised by default. |
-| 3 | UART Adafruit | UART-like service using the proprietary Adafruit nRF proprietary standard. Active by default. |
-| 4 |  Battery | Standard BLE Battery status service.  Use it to send your battery charge status (ex: 75%). |
-| 5 | LED Button | nRF proprietary standard for communicating with an LED button.  Characteristic 0 is for sending out one byte (yes, no) indicating that a button has been pressed.  Characteristic 1 is for receiving one byte indicating LED color(?).  Try using the "nRF Blinky" app from the app store. |
-| 6 | LED Button 4-Byte | An extension of the LED button service.  Uses the same service UUID and characteristic UUIDs as LED Button.  But, in this extended version, both BLE characteristics are for sending out data.  Also, both characteristics are for 4 bytes, not 1 byte |
+| ID | Name | Name | Description |
+| --- | --- | --- | --- |
+| 0 | DFU | BLE_nRF52::BLESVC_DFU | Service for over-the-air update of the BLE firmware.  Active by default. |
+| 1 | DIS | BLE_nRF52::BLESVC_DIS| Service for describing the BLE device, such as showing the firmware revision and manufacturer. Active by default. |
+| 2 | UART Tympan | BLE_nRF52::BLESVC_UART_TYMPAN| UART-like service for interacting with the TympanRemote mobile app. Active by default. Advertised by default. |
+| 3 | UART Adafruit | BLE_nRF52::BLESVC_UART_ADAFRUIT| UART-like service using the proprietary Adafruit nRF proprietary standard. Active by default. |
+| 4 |  Battery | BLE_nRF52::BLESVC_BATT| Standard BLE Battery status service.  Use it to send your battery charge status (ex: 75%). |
+| 5 | LED Button | BLE_nRF52::BLESVC_LEDBUTTON| nRF proprietary standard for communicating with an LED button.  Characteristic 0 is for sending out one byte (yes, no) indicating that a button has been pressed.  Characteristic 1 is for receiving one byte indicating LED color(?).  Try using the "nRF Blinky" app from the app store. |
+| 6 | LED Button 4-Byte | BLE_nRF52::BLESVC_LEDBUTTON_4BYTE| An extension of the LED button service.  Uses the same service UUID and characteristic UUIDs as LED Button.  But, in this extended version, both BLE characteristics are for sending out data.  Also, both characteristics are for 4 bytes, not 1 byte |
 
 
 
