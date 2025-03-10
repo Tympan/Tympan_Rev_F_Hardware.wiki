@@ -78,7 +78,7 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
-- [ ] **SVCSETUP [SERVICE_ID] [CHAR_ID] [character payload]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
+- [ ] **SVCSETUP [SERVICE_ID] [CHAR_ID] [parameter]=[value]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
     - SVCSETUP 7 0 SERVICEUUID=0011223344556677  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
     - SVCSETUP 7 0 SERVICENAME=My Service  (for service preset 7, sets the human-readable service name.  CHAR_ID is ignored.  )
     - SVCSETUP 7 0 ADDCHAR=0011223344556678  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 0.)
