@@ -78,7 +78,19 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
-- [x] **BLEWRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are single characters holding the ID number.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
+- [ ] **BLESETUP [SERVICE_ID] [CHAR_ID] [character payload]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
+    - BLESETUP 7 0 SERVICEUUID=0011223344556677  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
+    - BLESETUP 7 0 SERVICENAME=My Service  (for service preset 7, sets the human-readable service name.  CHAR_ID is ignored.  )
+    - BLESETUP 7 0 ADDCHAR=0011223344556678  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 0.)
+    - BLESETUP 7 0 CHARPROPS=00010010  (for characteristic 0, sets as READ (bit 1) and NOTIFY (bit 4)...see CHR_PROPS in Adafruit nRF52)
+    - BLESETUP 7 0 CHARNAME=My Read Char  (for characteristic 0, sets the human-readable name for the characteristic)
+    - BLESETUP 7 0 CHARNBYTES=1  (for characteristic 0, sets the number of bytes that the characteristic will transfer)
+    - BLESETUP 7 0 ADDCHAR=0011223344556679  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 1.)
+    - BLESETUP 7 1 CHARPROPS=00001000  (for characteristic 1, sets as WRITE (bit 3)...see CHR_PROPS in Adafruit nRF52)
+    - BLESETUP 7 1 CHARNAME=My Write Char  (for characteristic 1, sets the human-readable name for the characteristic)
+    - BLESETUP 7 1 CHARNBYTES=4  (for characteristic 1, sets the number of bytes that the characteristic will transfer)
+
+- [x] **BLEWRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are single characters holding the ID number.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded from the NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
 
 - [x] **BLENOTIFY [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "notify" command to the specified BLE service and characteristic ID.  The format is the same as the WRITE command above. An example would be "NOTIFY 0 0 1 x", which specifies that we're sending to the 0th service and the 0th characteristic, that we're sending 1 byte, and which is followed by the 1 byte.  Don't forget that the whole message must include a trailing carriage return.
 
@@ -105,17 +117,6 @@ Valid parameters to use with GET and SET include:
 - [x] **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
-
-Future parameters to use with GET and SET will include:
-
-- [ ] **SERVICE_ID1**: The user can get or set the service UUID for the first advertising slot.  Example: "SET SERVICE_ID1=BC2F4CC6AAEF43519034D66268E328F0"
-
-- [ ] **SERVICE_ID2**: The user can get or set the service UUID for the second advertising slot.  Example: "SET SERVICE_ID2=BC2F4CC6AAEF43519034D66268E328F0"
-
-- [ ] **CHARACTERISTIC_ID1**: The user can get or set the characteristic UUID for the first service.  Example: "SET CHARACTERISTIC_ID1=06D1E5E779AD4A718FAA373789F7D93C"
-
-- [ ] **CHARACTERISTIC_ID2**: The user can get or set the UUID for the second service.  Example: "SET ADVERTISING_SERVICE_ID1=06D1E5E779AD4A718FAA373789F7D93C"  
-
 
 ## GPIO Functions
 
