@@ -78,17 +78,17 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
-- [ ] **BLESETUP [SERVICE_ID] [CHAR_ID] [character payload]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
-    - BLESETUP 7 0 SERVICEUUID=0011223344556677  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
-    - BLESETUP 7 0 SERVICENAME=My Service  (for service preset 7, sets the human-readable service name.  CHAR_ID is ignored.  )
-    - BLESETUP 7 0 ADDCHAR=0011223344556678  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 0.)
-    - BLESETUP 7 0 CHARPROPS=00010010  (for characteristic 0, sets as READ (bit 1) and NOTIFY (bit 4)...see CHR_PROPS in Adafruit nRF52)
-    - BLESETUP 7 0 CHARNAME=My Read Char  (for characteristic 0, sets the human-readable name for the characteristic)
-    - BLESETUP 7 0 CHARNBYTES=1  (for characteristic 0, sets the number of bytes that the characteristic will transfer)
-    - BLESETUP 7 0 ADDCHAR=0011223344556679  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 1.)
-    - BLESETUP 7 1 CHARPROPS=00001000  (for characteristic 1, sets as WRITE (bit 3)...see CHR_PROPS in Adafruit nRF52)
-    - BLESETUP 7 1 CHARNAME=My Write Char  (for characteristic 1, sets the human-readable name for the characteristic)
-    - BLESETUP 7 1 CHARNBYTES=4  (for characteristic 1, sets the number of bytes that the characteristic will transfer)
+- [ ] **SVCSETUP [SERVICE_ID] [CHAR_ID] [character payload]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
+    - SVCSETUP 7 0 SERVICEUUID=0011223344556677  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
+    - SVCSETUP 7 0 SERVICENAME=My Service  (for service preset 7, sets the human-readable service name.  CHAR_ID is ignored.  )
+    - SVCSETUP 7 0 ADDCHAR=0011223344556678  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 0.)
+    - SVCSETUP 7 0 CHARPROPS=00010010  (for characteristic 0, sets as READ (bit 1) and NOTIFY (bit 4)...see CHR_PROPS in Adafruit nRF52)
+    - SVCSETUP 7 0 CHARNAME=My Read Char  (for characteristic 0, sets the human-readable name for the characteristic)
+    - SVCSETUP 7 0 CHARNBYTES=1  (for characteristic 0, sets the number of bytes that the characteristic will transfer)
+    - SVCSETUP 7 0 ADDCHAR=0011223344556679  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 1.)
+    - SVCSETUP 7 1 CHARPROPS=00001000  (for characteristic 1, sets as WRITE (bit 3)...see CHR_PROPS in Adafruit nRF52)
+    - SVCSETUP 7 1 CHARNAME=My Write Char  (for characteristic 1, sets the human-readable name for the characteristic)
+    - SVCSETUP 7 1 CHARNBYTES=4  (for characteristic 1, sets the number of bytes that the characteristic will transfer)
 
 - [x] **BLEWRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are single characters holding the ID number.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded from the NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
 
