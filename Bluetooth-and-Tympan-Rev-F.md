@@ -151,9 +151,9 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 | 4 |  Battery | BLE_nRF52::BLESVC_BATT| Standard BLE Battery status service.  Use it to send your battery charge status (ex: 75%). The value is sent as a 8-bit unsigned int, with the value 0 representing 0% and the value 100 representing 100%.  |
 | 5 | LED Button | BLE_nRF52::BLESVC_LEDBUTTON| nRF proprietary standard for communicating with an LED button.  Characteristic 0 is for sending out one byte (yes, no) indicating that a button has been pressed.  Characteristic 1 is for receiving one byte indicating LED color(?).  Try using the "nRF Blinky" app from the app store. Characteristic 0 is the "button" message (which uses "notify" to send a byte from the Tympan to the phone) and Characteristic 1 is the "LED" message (which sends a byte from the phone to the Tympn). |
 | 6 | LED Button 4-Byte | BLE_nRF52::BLESVC_LEDBUTTON_4BYTE| An extension of the LED button service.  Uses the same service UUID and characteristic UUIDs as LED Button.  But, in this extended version, both BLE characteristics are for sending out data.  Also, both characteristics are for 4 bytes, not 1 byte. |
-| 7 | Generic1 | BLE_nRF52::GENERIC_1 | Generic service where you can set your own service UUID and create your own characteristics. |
-| 8 | Generic2 | BLE_nRF52::GENERIC_2 | Generic service where you can set your own service UUID and create your own characteristics.  |
-| 9 | Generic3 | BLE_nRF52::GENERIC_3 | Generic service where you can set your own service UUID and create your own characteristics.  |
+| 7 | Generic1 | BLE_nRF52::BLESVC_GENERIC_1 | Generic service where you can set your own service UUID and create your own characteristics. |
+| 8 | Generic2 | BLE_nRF52::BLESVC_GENERIC_2 | Generic service where you can set your own service UUID and create your own characteristics.  |
+| 9 | Generic3 | BLE_nRF52::BLESVC_GENERIC_3 | Generic service where you can set your own service UUID and create your own characteristics.  |
 
 
 
