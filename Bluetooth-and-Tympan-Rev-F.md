@@ -83,11 +83,11 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
     - SVCSETUP 7 0 SERVICENAME=My Service  (for service preset 7, sets the human-readable service name.  CHAR_ID is ignored.  )
     - SVCSETUP 7 0 ADDCHAR=00112233445566778899AABBCCDDEEFE  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 0.)
     - SVCSETUP 7 0 CHARPROPS=00010010  (for characteristic 0, sets as READ (bit 1) and NOTIFY (bit 4)...see CHR_PROPS in Adafruit nRF52)
-    - SVCSETUP 7 0 CHARNAME=My Read Char  (for characteristic 0, sets the human-readable name for the characteristic)
+    - SVCSETUP 7 0 CHARNAME=MyReadChar  (for characteristic 0, sets the human-readable name for the characteristic)
     - SVCSETUP 7 0 CHARNBYTES=1  (for characteristic 0, sets the number of bytes that the characteristic will transfer)
-    - SVCSETUP 7 0 ADDCHAR=00112233445566778899AABBCCDDEEFD  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 1.)
-    - SVCSETUP 7 1 CHARPROPS=00001000  (for characteristic 1, sets as WRITE (bit 3)...see CHR_PROPS in Adafruit nRF52)
-    - SVCSETUP 7 1 CHARNAME=My Write Char  (for characteristic 1, sets the human-readable name for the characteristic)
+    - SVCSETUP 7 1 ADDCHAR=00112233445566778899AABBCCDDEEFD  (adds a characteristic with the given UUID.  CHAR_ID is ignored.  This automatically is char 1.)
+    - SVCSETUP 7 1 CHARPROPS=00001010  (for characteristic 1, sets as READ (bit 1) and WRITE (bit 3)...see CHR_PROPS in Adafruit nRF52)
+    - SVCSETUP 7 1 CHARNAME=MyWriteChar  (for characteristic 1, sets the human-readable name for the characteristic)
     - SVCSETUP 7 1 CHARNBYTES=4  (for characteristic 1, sets the number of bytes that the characteristic will transfer)
 
 - [x] **BLEWRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are single characters holding the ID number.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded from the NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
@@ -154,7 +154,7 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 | 6 | LED Button 4-Byte | BLE_nRF52::BLESVC_LEDBUTTON_4BYTE| An extension of the LED button service.  Uses the same service UUID and characteristic UUIDs as LED Button.  But, in this extended version, both BLE characteristics are for sending out data.  Also, both characteristics are for 4 bytes, not 1 byte. |
 | 7 | Generic1 | BLE_nRF52::BLESVC_GENERIC_1 | Generic service where you can set your own service UUID and create your own characteristics. |
 | 8 | Generic2 | BLE_nRF52::BLESVC_GENERIC_2 | Generic service where you can set your own service UUID and create your own characteristics.  |
-| 9 | Generic3 | BLE_nRF52::BLESVC_GENERIC_3 | Generic service where you can set your own service UUID and create your own characteristics.  |
+
 
 
 
