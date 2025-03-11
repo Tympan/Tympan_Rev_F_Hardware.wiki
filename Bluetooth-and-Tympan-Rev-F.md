@@ -44,7 +44,7 @@ The following functions are desired (but not required) for BLE for the Tympan:
 
 - [x] **Support Pre-Defined BLE Services, Invoked as Presets**: Perhaps a Tympan user would like employ other BLE services besides UART, the BLE support for Tympan should allow access to selected BLE services as presets that can be invoked.  
 
-- [ ] **Support Arbitrary, Custom BLE Services, Definable From Tympan**: Perhaps a Tympan user would like employ other BLE services besides the presets described above, the BLE support for Tympan should allow the Tympan user to define their own BLE services and BLE characteristics.  (As of Feb 2025, this has been partially implemented...see SVCSETUP)
+- [ ] **Support Arbitrary, Custom BLE Services, Definable From Tympan**: Perhaps a Tympan user would like employ other BLE services besides the presets described above, the BLE support for Tympan should allow the Tympan user to define their own BLE services and BLE characteristics.  (As of Feb 2025, this has been partially implemented...see SVCSETUP and Generic1 and Generic2)
 
 ## UART Functions
 
