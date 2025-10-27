@@ -14,8 +14,8 @@ New Capability:
     * [Tympan_BLE_LedButtonService](https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_LedButtonService)
     * [Tympan_BLE_CustomService](https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_CustomService)
 
-Other New features:
-* Set the MAC address
+Other New Features:
+* Set the MAC address of the BLE module
 
 
 ## v0.3.1, Nov 13, 2024
