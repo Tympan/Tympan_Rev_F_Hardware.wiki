@@ -1,0 +1,25 @@
+## v0.4.0, Oct 27, 2025
+
+New Capability: Use the standard BLE communication framework, not just the Serial-like BT service
+  * Use these standard BLE services: 
+    * Battery Service
+    * Button Service
+    * LED Service
+    * Device Information Service
+  * Create your own custom BLE Services
+  * See corresponding new examples in the Tympan_Library
+    * (Tympan_BLE_BatteryService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_BatteryService]
+    * (Tympan_BLE_LedButtonService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_LedButtonService]
+    * (Tympan_BLE_CustomService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_CustomService]
+
+Other New features:
+* Set the MAC address
+
+
+## v0.3.1, Nov 13, 2024
+
+Change format of default BLE name from "Tympan-XXXX" to "TympanF-XXXX".
+
+## v0.3.0
+
+(Add notes)
