@@ -22,6 +22,8 @@ Other New Features:
 
 Change format of default BLE name from "Tympan-XXXX" to "TympanF-XXXX".
 
+Source Code Tag: [here](https://github.com/Tympan/Tympan_Rev_F_Hardware/releases/tag/BLE_Firmware_v0.3.1_source)
+
 ## v0.3.0
 
 (Add notes)
