@@ -10,9 +10,9 @@ New Capability:
     * Device Information Service
   * Create your own custom BLE Services
   * See corresponding new examples in the Tympan_Library
-    * (Tympan_BLE_BatteryService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_BatteryService]
-    * (Tympan_BLE_LedButtonService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_LedButtonService]
-    * (Tympan_BLE_CustomService)[https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_CustomService]
+    * [Tympan_BLE_BatteryService](https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_BatteryService)
+    * [Tympan_BLE_LedButtonService](https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_LedButtonService)
+    * [Tympan_BLE_CustomService](https://github.com/Tympan/Tympan_Library/tree/d07bea49d717ae1e554a39b17168f2145c29cc28/examples/02-Utility/Bluetooth/Tympan_BLE_CustomService)
 
 Other New features:
 * Set the MAC address
