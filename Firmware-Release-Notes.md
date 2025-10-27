@@ -17,7 +17,7 @@ New Capability:
 Other New Features:
 * Set the MAC address of the BLE module
 
-Source Code Tag: [here](https://github.com/Tympan/Tympan_Rev_F_Hardware/releases/tag/BLE_Firmware_v0.4.0_source)
+Source Code Tag: [here](https://github.com/Tympan/Tympan_Rev_F_Hardware/releases/tag/BLE_Firmware_v0.4.0_source_revA)
 
 ## v0.3.1, Nov 13, 2024
 
