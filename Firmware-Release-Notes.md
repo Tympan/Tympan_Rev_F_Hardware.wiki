@@ -1,6 +1,8 @@
 ## v0.4.0, Oct 27, 2025
 
-New Capability: Use the standard BLE communication framework, not just the Serial-like BT service
+New Capability: 
+
+* Use the standard BLE communication framework, not just the Serial-like BT service
   * Use these standard BLE services: 
     * Battery Service
     * Button Service
