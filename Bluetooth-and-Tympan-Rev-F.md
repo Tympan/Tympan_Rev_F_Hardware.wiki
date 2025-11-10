@@ -68,6 +68,8 @@ The following functions are required for the nRF52840 to manage and use its UART
 
 - [x] **nRF Response Format**: As mentioned in the "Message Acknowledgement" section, the nRF shall reply to _every_ message from the Tympan with an acknowledgement message.  Being a "message", this acknowledgement shall have a pre-amble word, optionally some data bytes, and terminate in a carriage return.  The pre-amble word shall be either positive ("OK") or negative ("FAIL").  Any additional message (such as the data being requested by the Tympan), the additional data bytes shall follow the preamble word, with a space in between.  Example response messages from the nRF to the Tympan are: "OK", "FAIL COMMAND UNKNOWN", or "OK VERSION 1.0.1, MAR 3, 2024".
 
+## VERBS
+
 Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **BEGIN [value]**: This command starts all of the BLE services enabled by default and/or by the user.  Any change to the MAC address or BLE services must occur prior to sending this command.  One may provide an optional value, which is currently ignored, but might be used in he future.
@@ -95,6 +97,8 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 - [x] **BLEWRITE [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "write" command to the specified BLE service and characteristic ID.  The SERVICE_ID, CHAR_ID, and NBYTES are single characters holding the ID number.  The data bytes can include any bytes (including '\r').  Finally, as with any message, it must be terminated in a carriage return (which is excluded from the NBYTES used to describe the length of the data bytes).  An example would be "WRITE 2 0 4 xxxx", which specifies that we're sending to the 2th service and the 0th characteristic, that we're sending 4 bytes, and which is followed by the 4 bytes (such as representing a 32-bit integer).  Don't forget that the whole message must include a trailing carriage return.
 
 - [x] **BLENOTIFY [SERVICE_ID] [CHAR_ID] [NBYTES] [data bytes]**: This command tells the nRF52840 to send the specified data bytes via a BLE "notify" command to the specified BLE service and characteristic ID.  The format is the same as the WRITE command above. An example would be "NOTIFY 0 0 1 x", which specifies that we're sending to the 0th service and the 0th characteristic, that we're sending 1 byte, and which is followed by the 1 byte.  Don't forget that the whole message must include a trailing carriage return.
+
+## GET/SET Parameters
 
 Valid parameters to use with GET and SET include:
 
