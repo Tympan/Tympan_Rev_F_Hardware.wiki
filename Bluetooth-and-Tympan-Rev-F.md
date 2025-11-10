@@ -118,6 +118,12 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
+- [ ] **ADD_DELAY** [Set Only]: Have the nRF52840 add a delay between every data packet that is sent.  Default delay is 16 msec.
+
+- [ ] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet (in milliseconds).  Only used if `ADD_DELAY` was set to TRUE.
+
+- [ ] **TX_BUFFER_FREEBYTES** [Get Only]: Ask the module how many bytes are free the buffer used to receive characters from the Tympan prior to sending out over BLE.
+
 ## GPIO Functions
 
 The nRF unit is connected to the Tympan processor through a number of GPIO pins.  The table below describes the functionality of the pins.
@@ -161,7 +167,9 @@ When using the UART-style BLE service to a remote tablet/phone, we have found th
 
 To date, we added the delay in the Tympan's Bluetooth library via Arduino delay() statements.  These are blocking, which prevents other critical operations such as the servicing of the SD card.  24 milliseconds (or even 12 msec) is too long.  We would like to off-load this wait period here to the BLE module, thereby freeing up the Tympan processor.
 
-So, as of firmware 0.5.0, the BLE module can be told to perform the delay in place of the Tympan.  By default, it is disabled (for backward compatibility).  To enable it, send the command `SET ADD_DELAY = TRUE`.  It will use a default delay of 16 msec, which is believed to be longer than the Connection Interval of iOS devices (15 msec?), which is believed to be longer than for Android devices.  If you wish to change the delay amount, send the command `set DELAY_MSEC=6` or whatever value you would like.
+So, as of firmware 0.5.0, the BLE module can be told to perform the delay in place of the Tympan.  By default, it is disabled (for backward compatibility).  To enable it, send the command `SET ADD_DELAY=TRUE`.  It will use a default delay of 16 msec, which is believed to be longer than the Connection Interval of iOS devices (15 msec?), which is believed to be longer than for Android devices.  If you wish to change the delay amount, send the command `GET DELAY_MSEC=6` or whatever value you would like.
+
+As the use of a delay requires that the BLE module buffer the in-coming data until it can be transmitted, the user can ask the module how much space is free in the buffer.  Use the `GET TX_BUFFER_FREEBYTES` command.
 
 
 
