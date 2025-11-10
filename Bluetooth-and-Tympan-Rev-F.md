@@ -68,7 +68,7 @@ The following functions are required for the nRF52840 to manage and use its UART
 
 - [x] **nRF Response Format**: As mentioned in the "Message Acknowledgement" section, the nRF shall reply to _every_ message from the Tympan with an acknowledgement message.  Being a "message", this acknowledgement shall have a pre-amble word, optionally some data bytes, and terminate in a carriage return.  The pre-amble word shall be either positive ("OK") or negative ("FAIL").  Any additional message (such as the data being requested by the Tympan), the additional data bytes shall follow the preamble word, with a space in between.  Example response messages from the nRF to the Tympan are: "OK", "FAIL COMMAND UNKNOWN", or "OK VERSION 1.0.1, MAR 3, 2024".
 
-## VERBS
+## Commands (Verbs)
 
 Valid commands from the Tympan to the nRF52840 via the UART link are:
 
