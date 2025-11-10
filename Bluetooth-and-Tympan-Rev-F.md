@@ -173,7 +173,7 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 
 **Moving to BLE Firmware**: To maintain backward compatibility, `SEND` still exists and does add any delay.  As of BLE Firmware 0.5.0, you can use the `QUEUE` verb for your transmission.  This will put your data into a queue and send it as soon as is allowed, given the delay settings.  The default delay is 16 msec, which is believed to be longer than the Connection Interval of iOS devices (15 msec?).  The Android Connection interval is believed to be shorter, so this default value should still work, though might not be as fast as possible. If you wish to change the delay amount, send the command `SET DELAY_MSEC=6` using whatever delay value you would like.
 
-**Check Buffer Status**: By putting the delay in the BLE firmware, it means that the BLE firmware must have a buffer to hold data from the Tympan until the delay requirements have been met and the data can be sent.  If the user wants to send a lot of data, they should check to make sure that the buffer has enough space.  The user can ask the module how much space is free in the buffer.  Use the `GET TX_QUEUE_FREEBYTES` command.
+**Check Queue Status**: By putting the delay in the BLE firmware, it means that the BLE firmware must have a buffer to hold data from the Tympan until the delay requirements have been met and the data can be sent.  If the user wants to send a lot of data, they should check to make sure that the buffer has enough space.  The user can ask the module how much space is free in the buffer.  Use the `GET TX_QUEUE_FREEBYTES` command.
 
 
 
