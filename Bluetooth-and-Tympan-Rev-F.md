@@ -155,6 +155,15 @@ The services below have been pre-defined by us within the nRF52840 firmware.  Th
 | 7 | Generic1 | BLE_nRF52::BLESVC_GENERIC_1 | Generic service where you can set your own service UUID and create your own characteristics. |
 | 8 | Generic2 | BLE_nRF52::BLESVC_GENERIC_2 | Generic service where you can set your own service UUID and create your own characteristics.  |
 
+## BLE Transfer Speed in UART mode
+
+When using the UART-style BLE service to a remote tablet/phone, we have found that we need to artificially slow down the transfer of packets or else the remote device (the table/phone) does not seem to get all of the packets.  Historically, for our older bluetooth units, the Tympan's BLE library included 24 msec of delay for every 24-byte packet, though the origin of that 24 msec value is not known.  Here for Tympan RevF (nRF52840 BLE module), anecdotal testing suggests that we could lower the delay to 12 msec and it might still work OK.  Regardless of the specific value, we have found that we always need some sort of delay.  We don't know why.
+
+To date, we added the delay in the Tympan's Bluetooth library via Arduino delay() statements.  These are blocking, which prevents other critical operations such as the servicing of the SD card.  24 milliseconds (or even 12 msec) is too long.  We would like to off-load this wait period here to the BLE module, thereby freeing up the Tympan processor.
+
+So, as of firmware 0.5.0, the BLE module can be told to perform the delay in place of the Tympan.  By default, it is disabled (for backward compatibility).  To enable it, send the command `SET ADD_DELAY = TRUE`.  It will use a default delay of 16 msec, which is believed to be longer than the Connection Interval of iOS devices (15 msec?), which is believed to be longer than for Android devices.  If you wish to change the delay amount, send the command `set DELAY_MSEC=6` or whatever value you would like.
+
+
 
 
 
