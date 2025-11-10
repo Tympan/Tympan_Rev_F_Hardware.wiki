@@ -120,9 +120,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
-- [ ] **ADD_DELAY** [Set Only]: Have the nRF52840 add a delay between every data packet that is sent.  Default delay is 16 msec.
-
-- [ ] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet (in milliseconds).  Only used if `ADD_DELAY` was set to TRUE.
+- [ ] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command.  The given value should be in milliseconds.
 
 - [ ] **TX_QUEUE_FREEBYTES** [Get Only]: Ask the module how many bytes are free in queue used to receive characters from the Tympan prior to sending out over BLE.
 
