@@ -124,6 +124,8 @@ Valid parameters to use with GET and SET include:
 
 - [x] **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
+- [x] **CONN_INTERVAL** [Get Only]: When there is a Bluetooth connection, returns the connection interval in milliseconds (added in 0.5.0).  Example response is: "OK 16" indicating a 16 msec connection interval.  A zero or negative value indicates no connection.
+
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
 - [x] **LOG_OF_LAST_TX** [Get Only]: Returns info about the most recent packet transmitted by the BLE module in response to previous SEND or QUEUE commands from the Tympan (added in 0.5.0).  An example response is: "OK 231 24 24", which says that it last sent its 231st packet (since booting), that 24 bytes given by the Tympan to be sent, and that 24 bytes were eventually sent.  In normal operation, the two byte values should be the same.
