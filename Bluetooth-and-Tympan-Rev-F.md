@@ -124,7 +124,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
-- [x] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command (added in 0.5.0).  The given value should be in milliseconds.  Valid values are 0 to 99 msec.  
+- [x] **DELAY_MSEC**: Change the amount of delay between every data packet when using the QUEUE command (added in 0.5.0).  The given value should be in milliseconds.  Valid values are 0 to 99 msec.  
 
 - [x] **TX_QUEUE_N_MSGS** [Get Only]: Ask the module how many messages are currently in the transmit queue (added in 0.5.0).   This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
 
