@@ -124,6 +124,8 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
+- [x] **LOG_OF_LAST_TX** [Get Only]: Returns info about the most recent packet transmitted by the BLE module in response to previous SEND or QUEUE commands from the Tympan.  An example response is: "OK 231 24 24", which says that it last sent its 231st packet (since booting), that 24 bytes given by the Tympan to be sent, and that 24 bytes were eventually sent.  In normal operation, the two byte values should be the same.
+
 - [x] **DELAY_MSEC**: Change the amount of delay between every data packet when using the QUEUE command (added in 0.5.0).  The given value should be in milliseconds.  Valid values are 0 to 99 msec.  
 
 - [x] **TX_QUEUE_N_MSGS** [Get Only]: Ask the module how many messages are currently in the transmit queue (added in 0.5.0).   This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
