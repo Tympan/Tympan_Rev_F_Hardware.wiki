@@ -80,7 +80,7 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **SEND [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.
 
-- [x] **QUEUE [data bytes]**: This command tells the nRF52840 to send the specified bytes.  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.  This is the same as `SEND` except a delay is added between each message to help ensure that the receiving device has time to receive the message.  The default delay is 16msec, though this can be changed with the appropriate `SET` command.
+- [x] **QUEUE [data bytes]**: This command tells the nRF52840 to send the specified bytes (added in 0.5.0).  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.  This is the same as `SEND` except a delay is added between each message to help ensure that the receiving device has time to receive the message.  The default delay is 16msec, though this can be changed with the appropriate `SET` command.
 
 - [x] **SVCSETUP [SERVICE_ID] [CHAR_ID] [parameter]=[value]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
     - SVCSETUP 7 0 SERVICEUUID=00112233445566778899AABBCCDDEEFF  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
@@ -124,11 +124,11 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
-- [x] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command.  The given value should be in milliseconds.  Valid values are 0 to 99 msec.
+- [x] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command (added in 0.5.0).  The given value should be in milliseconds.  Valid values are 0 to 99 msec.  
 
-- [x] **TX_QUEUE_N_MSGS** [Get Only]: Ask the module how many messages are currently in the transmit queue.   This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
+- [x] **TX_QUEUE_N_MSGS** [Get Only]: Ask the module how many messages are currently in the transmit queue (added in 0.5.0).   This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
 
-- [x] **TX_QUEUE_FREEBYTES** [Get Only]: Ask the module how many bytes are free in transmit queue.  This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
+- [x] **TX_QUEUE_FREEBYTES** [Get Only]: Ask the module how many bytes are free in transmit queue (added in 0.5.0).  This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
 
 ## GPIO Functions
 
