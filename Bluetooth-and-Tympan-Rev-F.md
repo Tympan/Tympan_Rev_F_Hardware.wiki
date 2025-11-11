@@ -124,7 +124,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
-- [ ] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command.  The given value should be in milliseconds.
+- [ ] **DELAY_MSEC** [Set Only]: Change the amount of delay between every data packet when using the QUEUE command.  The given value should be in milliseconds.  Valid values are 0 to 99 msec.
 
 - [ ] **TX_QUEUE_FREEBYTES** [Get Only]: Ask the module how many bytes are free in queue used to receive characters from the Tympan prior to sending out over BLE.
 
