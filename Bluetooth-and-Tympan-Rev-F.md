@@ -82,7 +82,7 @@ Valid commands from the Tympan to the nRF52840 via the UART link are:
 
 - [x] **QUEUE [data bytes]**: This command tells the nRF52840 to send the specified bytes (added in 0.5.0).  Data bytes must exclude the '\r' byte.  Message must end with a carriage return.  This is the same as `SEND` except a delay is added between each message to help ensure that the receiving device has time to receive the message.  The default delay is 16msec, though this can be changed with the appropriate `SET` command.
 
-- [x] **CLEAR_TX_QUEUE**: This command tells the nRF52840 to clear any messages that are in its transmission queue.  This will stop all data transmissions until another SEND or QUEUE command is received from the Tympan.
+- [x] **CLEAR_TX_QUEUE**: This command tells the nRF52840 to clear any messages that are in its transmission queue.  The main effect is that this will stop all data transmissions until another QUEUE command (or SEND command) is received from the Tympan.
 
 - [x] **SVCSETUP [SERVICE_ID] [CHAR_ID] [parameter]=[value]**: This command tells the nRF52840 to reconfigure some aspect of one of its BLE services.  This command is only valid for altering the "Generic" services (see Pre-Defined BLE Services table further down).  As with all commands, must end with '\r'.  Examples of valid commands are:
     - SVCSETUP 7 0 SERVICEUUID=00112233445566778899AABBCCDDEEFF  (for service preset 7, sets the service UUID. CHAR_ID is ignored.)
