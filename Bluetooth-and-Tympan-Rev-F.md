@@ -124,7 +124,7 @@ Valid parameters to use with GET and SET include:
 
 - [x] **CONNECTED** [Get Only]: Returns "TRUE" if there is a BLE connection.  Example response: "OK TRUE"
 
-- [x] **CONN_INTERVAL** [Get Only]: When there is a Bluetooth connection, returns the connection interval in milliseconds (added in 0.5.0).  Example response is: "OK 16" indicating a 16 msec connection interval.  A zero or negative value indicates no connection.
+- [x] **CONN_INTERVAL**: When there is a Bluetooth connection, returns the connection interval in milliseconds (added in 0.5.0).  Example response is: "OK 16" indicating a 16 msec connection interval.  A zero or negative value indicates no connection.  Setting this value commands the module to request the given interval for all connections, including the current connection.
 
 - [x] **VERSION** [Get Only]: Returns a text string of the current version of the firmware.
 
