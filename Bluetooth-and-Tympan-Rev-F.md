@@ -130,6 +130,8 @@ Valid parameters to use with GET and SET include:
 
 - [x] **LOG_OF_LAST_TX** [Get Only]: Returns info about the most recent packet transmitted by the BLE module in response to previous SEND or QUEUE commands from the Tympan (added in 0.5.0).  An example response is: "OK 231 24 24", which says that it last sent its 231st packet (since booting), that 24 bytes given by the Tympan to be sent, and that 24 bytes were eventually sent.  In normal operation, the two byte values should be the same.
 
+- [x] **BUFF_OVERLOWS** [Get Only]: Returns the number of times each buffer has overflowed.  Example reply is "OK 0", which says that the RX buffer used by the AT Processor has had zero overflows.
+
 - [x] **DELAY_MSEC**: Change the amount of delay between every data packet when using the QUEUE command (added in 0.5.0).  The given value should be in milliseconds.  Valid values are 0 to 99 msec.  
 
 - [x] **TX_QUEUE_N_MSGS** [Get Only]: Ask the module how many messages are currently in the transmit queue (added in 0.5.0).   This is the queue used by the QUEUE command for holding payloads while that wait for their time slot to get transmitted via BLE.
