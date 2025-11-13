@@ -1,3 +1,9 @@
+## v0.4.1, Nov 13, 2025 (candidate)
+
+Bug Fix:
+
+* GET NAME: fix bug in getName where it doesn't clear the message from the AT processing buffer.
+
 ## v0.4.0, Oct 27, 2025
 
 New Capability: 
